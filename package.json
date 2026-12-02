@@ -1,0 +1,11 @@
+{
+  "name": "repmap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workout, water, weight and nutrition tracker with a tappable muscle map. A no-build Progressive Web App.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT"
+}
