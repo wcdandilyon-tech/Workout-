@@ -502,6 +502,10 @@ body.sheet-open .rest-pill { z-index: 60; }
 .m-kcal .meter-fill { background: var(--accent); }
 .m-protein .meter-fill { background: var(--food); }
 .m-kcal .meter-fill.over { background: var(--bad); }
+.m-move .meter-fill { background: var(--accent); }
+.m-exercise .meter-fill { background: var(--food); }
+.m-steps .meter-fill { background: var(--water); }
+.meter-top .done-ic { width: 15px; height: 15px; vertical-align: -2px; color: var(--good); stroke-width: 3; }
 .target-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; background: var(--surface-2); border-radius: 12px; padding: 10px 4px; margin-bottom: 10px; }
 .target-grid div { display: flex; flex-direction: column; }
 .target-grid strong { font-size: 15px; }
@@ -620,6 +624,19 @@ body.sheet-open .rest-pill { z-index: 60; }
 .callout p { margin: 4px 0 10px; }
 .steps { margin: 10px 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; }
 .steps .icon { width: 16px; height: 16px; vertical-align: -3px; }
+.steps .btn .icon { vertical-align: middle; }
+.code-block {
+  margin: 8px 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2);
+  font: 600 14px/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.setup-fold, .paste-fold { margin: 12px 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.setup-fold .code-block { background: var(--surface); }
+.paste-fold textarea {
+  display: block; width: 100%; margin: 8px 0; padding: 10px 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 15px/1.45 ui-monospace, "SF Mono", Menlo, monospace; resize: vertical;
+}
+.apple-card .meter { margin: 8px 0 12px; }
 
 /* ---------- sheet ---------- */
 .sheet-root { position: fixed; inset: 0; z-index: 50; pointer-events: none; }

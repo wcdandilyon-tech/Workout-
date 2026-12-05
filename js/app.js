@@ -14,6 +14,7 @@ import * as progress from './views/progress.js';
 import * as me from './views/me.js';
 import * as onboarding from './views/onboarding.js';
 import * as shared from './views/shared.js';
+import * as apple from './views/apple.js';
 
 const VIEWS = { today, train, fuel, progress, me };
 const TABS = [
@@ -169,13 +170,14 @@ const ACTIONS = {
   ...progress.actions,
   ...me.actions,
   ...onboarding.actions,
+  ...apple.actions,
   go(c, el) { closeSheet(true); go(el.dataset.tab, el.dataset.anchor); },
   'close-sheet'() { closeSheet(); },
   rest(c, el) { startRest(+el.dataset.sec); toast(`Rest timer: ${el.dataset.sec}s`, { ic: 'timer', ms: 1500 }); },
   'rest-cancel'() { if (ui.rest) clearInterval(ui.rest.id); ui.rest = null; restTick(); },
 };
 
-const CHANGES = { ...me.changes };
+const CHANGES = { ...me.changes, ...apple.changes };
 
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
@@ -221,7 +223,9 @@ window.addEventListener('resize', () => {
 // Re-render at midnight / when returning to the app so "today" stays current.
 let lastDay = dateKey();
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && dateKey() !== lastDay) { lastDay = dateKey(); render(); }
+  if (document.hidden) return;
+  if (dateKey() !== lastDay) { lastDay = dateKey(); render(); }
+  if (state.onboarded) apple.onVisible(); // back from the RepMap Sync shortcut
 });
 
 // ---------- boot ----------
@@ -232,6 +236,7 @@ function boot() {
   $('#rest-pill').innerHTML = `${icon('timer')}<span>Rest</span><span class="rest-time">0:00</span><button class="icon-btn" data-act="rest-cancel" aria-label="Stop rest timer">${icon('x')}</button>`;
   render();
   if (!state.onboarded) openOnboarding();
+  apple.handleLaunch(ctx);
 
   startEngine({
     getState: () => state,

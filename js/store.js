@@ -1,4 +1,5 @@
 // App state: defaults, persistence (localStorage) and backup/restore.
+import { defaultHealth } from './health.js';
 const KEY = 'repmap-v1';
 
 export function defaultState() {
@@ -26,6 +27,7 @@ export function defaultState() {
     weights: [], // {id, date, kg}
     meals: [], // {id, date, ts, name, kcal, protein, mealId}
     customEx: [],
+    health: defaultHealth(), // Apple Fitness daily summaries + settings
     badges: {},
     fired: {},
     reminders: {
@@ -56,6 +58,8 @@ export function hydrate(saved) {
   for (const k of ['lifts', 'cardio', 'water', 'weights', 'meals', 'customEx']) {
     if (!Array.isArray(out[k])) out[k] = [];
   }
+  const h = saved.health && typeof saved.health === 'object' ? saved.health : {};
+  out.health = { ...base.health, ...h, days: h.days && typeof h.days === 'object' ? h.days : {} };
   if (!out.badges || typeof out.badges !== 'object') out.badges = {};
   if (!out.fired || typeof out.fired !== 'object') out.fired = {};
   return out;

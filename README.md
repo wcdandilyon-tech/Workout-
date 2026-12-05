@@ -28,6 +28,11 @@ It's a **Progressive Web App**. It runs in the browser, installs to your phone's
 - Weekly cardio minutes compared with the 150-minute guideline.
 - Personal records, 20 badges and your full workout history.
 
+**Apple Fitness sync (iPhone)**
+- Brings your **Move** calories, **Exercise** minutes, **steps** and smart-scale **weight** from Apple Health into RepMap. You see them on the Today screen.
+- A closed Exercise ring (30+ minutes) can count as a workout day toward your weekly goal and streaks. You can turn this off.
+- Exercise minutes raise your water goal for the day, and a weigh-in from a smart scale is logged for you unless you already logged one.
+
 **Reminders and motivation**
 - Workout reminders on the days and time you choose. They tell you which muscles are recovered.
 - Water breaks across the day, which stop once you hit your goal.
@@ -50,6 +55,28 @@ On Android, open the link in Chrome and choose **Install app**.
 
 Phones pause web apps soon after you leave them. RepMap sends notifications when a reminder comes due while the app is open, or as soon as you return to it. For alerts that arrive even when the app is fully closed, use **Add to calendar**. It puts your workout, meal-idea, weigh-in and motivation reminders into your phone's calendar, with alerts. Download the file again every month or so to get fresh meal ideas and quotes.
 
+## Link Apple Fitness
+
+Apple only lets App Store apps read Health data directly, so RepMap uses a small Apple Shortcut as a bridge. You build it once (about 3 minutes). The same steps are in the app under **Me → Apple Fitness**.
+
+1. In the **Shortcuts** app, tap **+** and name the shortcut **RepMap Sync**, spelled exactly like that.
+2. Add **Find Health Samples**: set the type to **Steps** and the filter to **Start Date is Today**. Under **Show More**, set **Group By** to **Day**.
+3. Add three more of the same action for **Active Energy**, **Exercise Minutes** and **Weight**.
+4. Add a **Text** action containing:
+   ```
+   RepMap Health
+   steps:
+   move:
+   exercise:
+   weight:
+   ```
+   After each colon, insert the matching Health Samples result. Steps goes after `steps:`, Active Energy after `move:`, Exercise Minutes after `exercise:` and Weight after `weight:`. If you can pick a detail, choose **Value**.
+5. Add **Copy to Clipboard** at the end and tap **Done**.
+
+To sync, tap **Sync** in RepMap. The shortcut runs and copies today's numbers. Switch back to RepMap, tap **Paste from shortcut**, then tap the **Paste** bubble. RepMap ignores an old copy left on the clipboard from an earlier day. If you use RepMap in Safari instead of from the Home Screen, it returns to the page automatically when the shortcut finishes.
+
+Nothing leaves your phone: the numbers go from Apple Health, through the clipboard, into RepMap's on-device storage. Fully automatic background sync would need RepMap rebuilt as a native iPhone app.
+
 ## Your data
 
 Everything is stored on your device in the browser's local storage. Use **Me → Back up** now and then to save a JSON file, for example to iCloud Drive. **Restore** loads it back, including on a new phone.
@@ -63,7 +90,7 @@ The app is plain HTML, CSS and JavaScript with no build step, so any static host
 ## Development
 
 ```bash
-npm test                 # unit tests for the calorie math, recovery, streaks, PRs, reminders and calendar export
+npm test                 # unit tests for the calorie math, recovery, streaks, PRs, reminders, calendar export and Apple Fitness parsing
 python3 -m http.server   # then open http://localhost:8000
 ```
 
@@ -80,6 +107,7 @@ js/data/*.js            muscles + body-map geometry, exercises, foods, motivatio
 js/stats.js             recovery, weekly sets, streaks, PRs, weight trend
 js/nutrition.js         calorie / macro / water targets (Mifflin-St Jeor)
 js/reminders.js         reminder schedule, notifications, .ics export
+js/health.js            Apple Fitness sync: parses the RepMap Sync shortcut's text
 js/badges.js            achievements
 tests/                  node:test unit tests
 ```

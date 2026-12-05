@@ -11,6 +11,7 @@ import { ring } from '../charts.js';
 import { icon } from '../icons.js';
 import { esc, dateKey, fmtDate, fmtNum, fmtTime, greeting } from '../util.js';
 import { dayLevels } from './train.js';
+import { todayCard as appleCard } from './apple.js';
 
 /** Which meal slot makes sense right now. */
 export function currentSlot(state, now = new Date()) {
@@ -123,6 +124,8 @@ export function render(ctx) {
       <span class="stat-delta">${food.kcal > t.kcal ? `${fmtNum(food.kcal - t.kcal)} over target` : `${fmtNum(t.kcal - food.kcal)} left`}</span>
     </button>
   </section>
+
+  ${appleCard(ctx)}
 
   <section class="card">
     <div class="card-head">

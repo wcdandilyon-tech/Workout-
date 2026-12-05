@@ -8,6 +8,7 @@ import { hydrate, clearAll, defaultState } from '../store.js';
 import { icon } from '../icons.js';
 import { openSheet, closeSheet, toast, download } from '../ui.js';
 import { esc, dateKey, DAY_NAMES, round, fmtNum, units } from '../util.js';
+import { meCard as appleCard } from './apple.js';
 
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
@@ -160,6 +161,8 @@ export function render(ctx) {
       </div>
     </div>
   </section>
+
+  ${appleCard(ctx)}
 
   <section class="card">
     <h2>${icon('download')} Your data</h2>

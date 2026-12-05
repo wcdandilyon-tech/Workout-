@@ -2,6 +2,7 @@
 import { MUSCLE_IDS } from './data/muscles.js';
 import { addDays, dateKey, weekStart, daysBetween } from './util.js';
 import { targets } from './nutrition.js';
+import { healthDay, ringDates } from './health.js';
 
 export const byDate = (list, date) => list.filter((x) => x.date === date);
 
@@ -28,7 +29,9 @@ export function cardioMinutes(state, date) {
 /** Estimated training minutes for a day (cardio + ~3 min per lifting set). */
 export function exerciseMinutes(state, date) {
   const sets = byDate(state.lifts, date).reduce((s, l) => s + Math.max(1, l.sets.length), 0);
-  return cardioMinutes(state, date) + sets * 3;
+  const logged = cardioMinutes(state, date) + sets * 3;
+  // Apple's Exercise minutes usually include the workouts logged here, so take the larger.
+  return Math.max(logged, healthDay(state, date)?.exercise || 0);
 }
 
 export function todayTargets(state, date = dateKey()) {
@@ -145,6 +148,7 @@ export function activeDates(state) {
   const s = new Set();
   for (const l of state.lifts) s.add(l.date);
   for (const c of state.cardio) s.add(c.date);
+  for (const d of ringDates(state)) s.add(d); // closed Apple Exercise ring
   return s;
 }
 

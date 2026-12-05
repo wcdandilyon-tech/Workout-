@@ -1,5 +1,5 @@
 // Service worker: offline support + opening the app from a notification.
-const CACHE = 'repmap-v1';
+const CACHE = 'repmap-v2';
 const SHELL = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const SHELL = [
   'js/badges.js',
   'js/nutrition.js',
   'js/reminders.js',
+  'js/health.js',
   'js/data/muscles.js',
   'js/data/exercises.js',
   'js/data/foods.js',
@@ -26,6 +27,7 @@ const SHELL = [
   'js/views/me.js',
   'js/views/onboarding.js',
   'js/views/shared.js',
+  'js/views/apple.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
